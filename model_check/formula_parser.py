@@ -9,7 +9,10 @@ from .formula import Formula, FormulaKind
 
 
 _GRAMMAR = r"""
-    ?start: or_expr
+    ?start: implication_expr
+
+    ?implication_expr: or_expr "=>" implication_expr -> make_implication
+                     | or_expr
 
     ?or_expr: or_expr "|" and_expr -> make_or
             | and_expr
@@ -24,9 +27,9 @@ _GRAMMAR = r"""
                | "AF" unary_expr -> af
                | "EG" unary_expr -> eg
                | "AG" unary_expr -> ag
-               | "E" "(" or_expr "U" or_expr ")" -> eu
-               | "A" "(" or_expr "U" or_expr ")" -> au
-               | "(" or_expr ")"
+               | "E" "(" implication_expr "U" implication_expr ")" -> eu
+               | "A" "(" implication_expr "U" implication_expr ")" -> au
+               | "(" implication_expr ")"
                | "1" -> truth
                | "0" -> falsity
                | NAME -> atom
@@ -70,6 +73,9 @@ class _ToFormula(Transformer):
 
     def make_and(self, left: Formula, right: Formula) -> Formula:
         return self.negation(self.make_or(self.negation(left), self.negation(right)))
+
+    def make_implication(self, left: Formula, right: Formula) -> Formula:
+        return self.make_or(self.negation(left), right)
 
     def ex(self, formula: Formula) -> Formula:
         return Formula(FormulaKind.EX, children=(formula,))
