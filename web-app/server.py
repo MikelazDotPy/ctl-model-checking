@@ -161,7 +161,7 @@ def main():
     parser.add_argument("--port", type=int, default=8765, help="порт на 127.0.0.1")
     args = parser.parse_args()
     with ThreadingHTTPServer(("127.0.0.1", args.port), WorkbenchHandler) as server:
-        print(f"CTL Module Checker — http://127.0.0.1:{server.server_port}/", flush=True)
+        print(f"CTL Model Checker — http://127.0.0.1:{server.server_port}/", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

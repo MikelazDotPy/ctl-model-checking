@@ -1,12 +1,12 @@
-# Model Check
+# CTL Model Checker
 
 Утилита проверяет, выполняется ли формула CTL во всех начальных состояниях структуры Крипке.
 
 ## Веб-версия
 
-[Попробовать CTL Module Checker онлайн](https://projects.mzsabalirov.ru/ctl/).
+[Попробовать CTL Model Checker онлайн](https://projects.mzsabalirov.ru/ctl/).
 
-CTL Module Checker можно запустить локально и открыть в браузере. [Инструкция по локальному запуску](web-app/README.md).
+CTL Model Checker можно запустить локально и открыть в браузере. [Инструкция по локальному запуску](web-app/README.md).
 
 ## Установка
 

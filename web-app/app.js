@@ -38,6 +38,20 @@ class CodeEditor {
     this.active = 0;
     this.errors = new Set();
     this.input.addEventListener("scroll", () => this.mirrorScroll(), { passive: true });
+    this.input.addEventListener("keydown", (event) => {
+      if (
+        event.key !== "Tab" || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey ||
+        event.isComposing || this.input.readOnly
+      ) return;
+
+      event.preventDefault();
+      // Use the native edit so Tab can be undone with Ctrl+Z.
+      if (document.execCommand?.("insertText", false, "\t")) return;
+
+      const { selectionStart, selectionEnd } = this.input;
+      this.input.setRangeText("\t", selectionStart, selectionEnd, "end");
+      this.input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
   }
 
   mirrorScroll() {
