@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CTL Module Checker</title>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div id="ctl-workbench">
+    <header class="ctl-topbar">
+      <div class="ctl-topbar-inner">
+        <h1 class="ctl-title">CTL Module Checker</h1>
+        <div class="ctl-actions">
+          <a class="ctl-button ctl-repo" href="https://github.com/MikelazDotPy/ctl-model-checking/tree/main"
+             target="_blank" rel="noopener noreferrer" aria-label="Репозиторий проекта на GitHub">
+            <!-- Invertocat from Primer Octicons, © GitHub, Inc. -->
+            <img class="ctl-repo-mark" alt="" width="17" height="17" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij48cGF0aCBkPSJNNi43NjYgMTEuMzI4Yy0yLjA2My0uMjUtMy41MTYtMS43MzQtMy41MTYtMy42NTYgMC0uNzgxLjI4MS0xLjYyNS43NS0yLjE4OC0uMjAzLS41MTUtLjE3Mi0xLjYwOS4wNjMtMi4wNjIuNjI1LS4wNzggMS40NjguMjUgMS45NjguNzAzLjU5NC0uMTg3IDEuMjE5LS4yODEgMS45ODUtLjI4MS43NjUgMCAxLjM5LjA5NCAxLjk1My4yNjUuNDg0LS40MzcgMS4zNDQtLjc2NSAxLjk2OS0uNjg3LjIxOC40MjIuMjUgMS41MTUuMDQ2IDIuMDQ3LjUuNTkzLjc2NiAxLjM5Ljc2NiAyLjIwMyAwIDEuOTIyLTEuNDUzIDMuMzc1LTMuNTQ3IDMuNjQuNTMxLjM0NC44OSAxLjA5NC44OSAxLjk1NHYxLjYyNWMwIC40NjguMzkxLjczNC44Ni41NDdDMTMuNzgxIDE0LjM1OSAxNiAxMS41MyAxNiA4LjAzIDE2IDMuNjEgMTIuNDA2IDAgNy45ODQgMCAzLjU2MyAwIDAgMy42MSAwIDguMDMxYTcuODggNy44OCAwIDAgMCA1LjE3MiA3LjQyMmMuNDIyLjE1Ni44MjgtLjEyNS44MjgtLjU0N3YtMS4yNWMtLjIxOS4wOTQtLjUuMTU2LS43NS4xNTYtMS4wMzEgMC0xLjY0LS41NjItMi4wNzgtMS42MDktLjE3Mi0uNDIyLS4zNi0uNjcyLS43MTktLjcxOS0uMTg3LS4wMTUtLjI1LS4wOTMtLjI1LS4xODcgMC0uMTg4LjMxMy0uMzI4LjYyNS0uMzI4LjQ1MyAwIC44NDQuMjgxIDEuMjUuODYuMzEzLjQ1Mi42NC42NTUgMS4wMzEuNjU1cy42NDEtLjE0IDEtLjVjLjI2Ni0uMjY1LjQ3LS41LjY1Ny0uNjU2Ii8+PC9zdmc+">
+            <span class="ctl-repo-label">GitHub</span>
+          </a>
+          <button type="button" class="ctl-button ctl-help-button" data-ctl="help">Синтаксис</button>
+          <button type="button" class="ctl-button ctl-run" data-ctl="run" disabled>
+            <span class="ctl-play" aria-hidden="true"></span>
+            Проверить
+            <kbd aria-hidden="true">Ctrl ↵</kbd>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="ctl-grid" data-ctl="layout">
+      <section id="ctl-model-panel" class="ctl-panel ctl-model" aria-labelledby="ctl-model-title">
+        <div class="ctl-panel-head">
+          <h2 id="ctl-model-title">
+            <span class="ctl-panel-icon" aria-hidden="true">{ }</span>
+            <label for="ctl-model-input">Структура Крипке</label>
+          </h2>
+          <button type="button" class="ctl-button ctl-example" data-ctl="example" disabled
+                  title="Подставить исходную модель и формулы железнодорожного переезда">Вернуть исходный пример</button>
+        </div>
+        <div class="ctl-editor" data-editor="model">
+          <pre class="ctl-code" aria-hidden="true"></pre>
+          <textarea id="ctl-model-input" wrap="off" spellcheck="false" autocapitalize="off"
+                    autocomplete="off" aria-describedby="ctl-model-error" disabled></textarea>
+        </div>
+        <div id="ctl-model-error" class="ctl-editor-error" data-ctl="model-error" role="alert" hidden></div>
+      </section>
+
+      <section id="ctl-formulas-panel" class="ctl-panel ctl-formulas" aria-labelledby="ctl-formulas-title">
+        <div class="ctl-panel-head">
+          <h2 id="ctl-formulas-title">
+            <span class="ctl-panel-icon ctl-fx" aria-hidden="true">ƒ</span>
+            <label for="ctl-formulas-input">Формулы CTL</label>
+          </h2>
+          <span class="ctl-secondary ctl-formula-hint">Одна на строку</span>
+        </div>
+        <div class="ctl-editor" data-editor="formulas">
+          <pre class="ctl-code" aria-hidden="true"></pre>
+          <textarea id="ctl-formulas-input" wrap="off" spellcheck="false" autocapitalize="off"
+                    autocomplete="off" aria-describedby="ctl-formulas-error" disabled></textarea>
+        </div>
+        <div id="ctl-formulas-error" class="ctl-editor-error" data-ctl="formula-error" role="alert" hidden></div>
+      </section>
+
+      <div class="ctl-splitter" data-ctl="splitter" role="separator" tabindex="0"
+           aria-label="Ширина колонок" aria-orientation="vertical"
+           aria-controls="ctl-model-panel ctl-formulas-panel"
+           title="Перетащите границу или используйте стрелки. Двойной щелчок возвращает исходную ширину."></div>
+
+      <section class="ctl-panel ctl-graph" aria-labelledby="ctl-graph-title">
+        <div class="ctl-panel-head">
+          <h2 id="ctl-graph-title"><span class="ctl-panel-icon ctl-network" aria-hidden="true"></span>Граф состояний</h2>
+          <span class="ctl-secondary ctl-graph-size" data-ctl="graph-size"></span>
+        </div>
+        <p class="ctl-graph-formula" data-ctl="graph-formula" hidden>
+          <span>Формула на графике</span>
+          <code data-ctl="graph-formula-text"></code>
+        </p>
+        <div class="ctl-viewport" data-ctl="viewport">
+          <canvas data-ctl="edges" aria-hidden="true"></canvas>
+          <div class="ctl-nodes" data-ctl="nodes" aria-label="Состояния графа" role="group"></div>
+          <p class="ctl-graph-message" data-ctl="graph-message">Загружаем пример…</p>
+          <div class="ctl-graph-tools" role="group" aria-label="Масштаб графа" data-ctl="graph-tools" hidden>
+            <button type="button" aria-label="Уменьшить" title="Уменьшить" data-graph-action="out">−</button>
+            <button type="button" aria-label="Увеличить" title="Увеличить" data-graph-action="in">+</button>
+            <button type="button" aria-label="Вписать граф" title="Вписать граф" data-graph-action="fit">
+              <span class="ctl-fit-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+        <div class="ctl-graph-footer">
+          <ul class="ctl-legend" aria-label="Обозначения">
+            <li><span class="ctl-key ctl-key-true"></span>Истинна</li>
+            <li><span class="ctl-key ctl-key-false"></span>Ложна</li>
+            <li><span class="ctl-key ctl-key-initial"></span>Начальное</li>
+          </ul>
+          <dl class="ctl-state-details" data-ctl="state-details" aria-live="polite" aria-atomic="true" hidden>
+            <dt>Состояние</dt>
+            <dd data-ctl="state-name"></dd>
+            <dt>Начальное</dt>
+            <dd data-ctl="state-initial"></dd>
+            <dt>Истинные предикаты</dt>
+            <dd><ul class="ctl-state-values" data-ctl="state-labels"></ul></dd>
+            <dt>Переходы в</dt>
+            <dd><ul class="ctl-state-values" data-ctl="state-successors"></ul></dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="ctl-panel ctl-report" aria-labelledby="ctl-report-title">
+        <div class="ctl-panel-head">
+          <h2 id="ctl-report-title"><span class="ctl-panel-icon" aria-hidden="true">&gt;_</span>Результаты проверки</h2>
+          <span class="ctl-secondary" data-ctl="dirty" hidden>Есть изменения</span>
+        </div>
+        <div class="ctl-checks" data-ctl="checks" hidden>
+          <div class="ctl-checks-head" aria-hidden="true"><span>Формула</span><span>M ⊨ φ</span></div>
+          <ul class="ctl-check-list" data-ctl="check-list" aria-label="Результаты по формулам"></ul>
+        </div>
+        <div class="ctl-console" data-ctl="report" aria-live="polite">
+          <p class="ctl-console-message">Загружаем пример…</p>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="ctl-help" data-ctl="syntax">
+      <div class="ctl-dialog-head">
+        <h2>Синтаксис</h2>
+        <form method="dialog"><button class="ctl-button" type="submit">Закрыть</button></form>
+      </div>
+      <dl>
+        <dt>Модель</dt>
+        <dd>Разделы в порядке <code>S, S0, R, AP, L</code>. У каждого состояния есть исходящий переход и запись в <code>L</code>. Пустая пометка записывается как <code>{}</code>.</dd>
+        <dt>Формулы</dt>
+        <dd>По одной формуле на строку. Связки <code>~</code>, <code>&amp;</code>, <code>|</code>, <code>=&gt;</code>, константы <code>0</code> и <code>1</code>.</dd>
+        <dt>Операторы CTL</dt>
+        <dd><code>EX</code>, <code>AX</code>, <code>EF</code>, <code>AF</code>, <code>EG</code>, <code>AG</code>, <code>E(p U q)</code>, <code>A(p U q)</code>.</dd>
+      </dl>
+      <p><code>M ⊨ φ</code> истинно, если <code>φ</code> выполняется во всех состояниях из <code>S0</code>.</p>
+    </dialog>
+  </div>
+</body>
+</html>
+
