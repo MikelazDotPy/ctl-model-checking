@@ -35,15 +35,77 @@
         <div class="ctl-panel-head">
           <h2 id="ctl-model-title">
             <span class="ctl-panel-icon" aria-hidden="true">{ }</span>
-            <label for="ctl-model-input">Структура Крипке</label>
+            Структура Крипке
           </h2>
-          <button type="button" class="ctl-button ctl-example" data-ctl="example" disabled
-                  title="Подставить исходную модель и формулы железнодорожного переезда">Вернуть исходный пример</button>
         </div>
-        <div class="ctl-editor" data-editor="model">
-          <pre class="ctl-code" aria-hidden="true"></pre>
-          <textarea id="ctl-model-input" wrap="off" spellcheck="false" autocapitalize="off"
-                    autocomplete="off" aria-describedby="ctl-model-error" disabled></textarea>
+        <div class="ctl-editor-toolbar" data-ctl="editor-toolbar">
+          <div class="ctl-edit-mode" role="group" aria-label="Режим редактирования">
+            <button type="button" class="ctl-button" data-ctl="visual-mode" aria-pressed="true"
+                    aria-controls="ctl-model-visual ctl-formulas-visual" disabled>Интерактивный</button>
+            <button type="button" class="ctl-button" data-ctl="raw-mode" aria-pressed="false"
+                    aria-controls="ctl-model-raw ctl-formulas-raw" disabled>Raw</button>
+          </div>
+          <div class="ctl-editor-actions">
+            <button type="button" class="ctl-button" data-ctl="clear" disabled>Очистить всё</button>
+            <button type="button" class="ctl-button" data-ctl="example" disabled
+                    title="Подставить исходную модель и формулы железнодорожного переезда">Вернуть исходный пример</button>
+          </div>
+        </div>
+        <div class="ctl-editor-stack">
+          <div id="ctl-model-raw" class="ctl-editor-pane ctl-editor" data-editor="model" inert>
+            <pre class="ctl-code" aria-hidden="true"></pre>
+            <textarea id="ctl-model-input" wrap="off" spellcheck="false" autocapitalize="off"
+                      autocomplete="off" aria-labelledby="ctl-model-title" aria-describedby="ctl-model-error" disabled></textarea>
+          </div>
+          <div id="ctl-model-visual" class="ctl-editor-pane ctl-visual-editor ctl-visual-model" data-ctl="visual-model" inert>
+            <section aria-labelledby="ctl-states-title">
+              <h3 id="ctl-states-title"><code>S</code> Состояния</h3>
+              <ul class="ctl-edit-items" data-items="states"></ul>
+              <form class="ctl-edit-form" data-add="states">
+                <input name="name" placeholder="Новое состояние" aria-label="Имя состояния" required>
+                <button type="submit" class="ctl-button ctl-edit-add" aria-label="Добавить состояние"><span class="ctl-icon-plus" aria-hidden="true"></span></button>
+              </form>
+            </section>
+            <section aria-labelledby="ctl-initial-title">
+              <h3 id="ctl-initial-title"><code>S0</code> Начальные состояния</h3>
+              <ul class="ctl-edit-items" data-items="initialStates"></ul>
+              <form class="ctl-edit-form" data-add="initialStates">
+                <div class="ctl-combobox" data-state-picker>
+                  <input id="ctl-initial-state" name="name" placeholder="Введите или выберите состояние" aria-label="Начальное состояние" required>
+                  <button type="button" class="ctl-combobox-trigger" aria-label="Варианты начального состояния" tabindex="-1"><span class="ctl-icon-chevron" aria-hidden="true"></span></button>
+                </div>
+                <button type="submit" class="ctl-button ctl-edit-add" aria-label="Добавить начальное состояние"><span class="ctl-icon-plus" aria-hidden="true"></span></button>
+              </form>
+            </section>
+            <section aria-labelledby="ctl-transitions-title">
+              <h3 id="ctl-transitions-title"><code>R</code> Переходы</h3>
+              <form class="ctl-edit-form ctl-transition-form" data-add="transitions">
+                <div class="ctl-combobox" data-state-picker>
+                  <input id="ctl-transition-source" name="source" placeholder="Откуда" aria-label="Исходное состояние" required>
+                  <button type="button" class="ctl-combobox-trigger" aria-label="Варианты исходного состояния" tabindex="-1"><span class="ctl-icon-chevron" aria-hidden="true"></span></button>
+                </div>
+                <span class="ctl-transition-arrow" aria-hidden="true"></span>
+                <div class="ctl-combobox" data-state-picker>
+                  <input id="ctl-transition-target" name="target" placeholder="Куда" aria-label="Конечное состояние" required>
+                  <button type="button" class="ctl-combobox-trigger" aria-label="Варианты конечного состояния" tabindex="-1"><span class="ctl-icon-chevron" aria-hidden="true"></span></button>
+                </div>
+                <button type="submit" class="ctl-button ctl-edit-add" aria-label="Добавить переход"><span class="ctl-icon-plus" aria-hidden="true"></span></button>
+              </form>
+              <ul class="ctl-transition-list" data-items="transitions" aria-label="Заданные переходы"></ul>
+            </section>
+            <section aria-labelledby="ctl-propositions-title">
+              <h3 id="ctl-propositions-title"><code>AP</code> Предикаты</h3>
+              <ul class="ctl-edit-items" data-items="propositions"></ul>
+              <form class="ctl-edit-form" data-add="propositions">
+                <input name="name" placeholder="Новый предикат" aria-label="Имя предиката" required>
+                <button type="submit" class="ctl-button ctl-edit-add" aria-label="Добавить предикат"><span class="ctl-icon-plus" aria-hidden="true"></span></button>
+              </form>
+            </section>
+            <section aria-labelledby="ctl-labels-title">
+              <h3 id="ctl-labels-title"><code>L</code> Пометки состояний</h3>
+              <ul class="ctl-edit-labels" data-items="labels"></ul>
+            </section>
+          </div>
         </div>
         <div id="ctl-model-error" class="ctl-editor-error" data-ctl="model-error" role="alert" hidden></div>
       </section>
@@ -52,14 +114,20 @@
         <div class="ctl-panel-head">
           <h2 id="ctl-formulas-title">
             <span class="ctl-panel-icon ctl-fx" aria-hidden="true">ƒ</span>
-            <label for="ctl-formulas-input">Формулы CTL</label>
+            Формулы CTL
           </h2>
-          <span class="ctl-secondary ctl-formula-hint">Одна на строку</span>
+          <span class="ctl-secondary">Одна на строку</span>
         </div>
-        <div class="ctl-editor" data-editor="formulas">
-          <pre class="ctl-code" aria-hidden="true"></pre>
-          <textarea id="ctl-formulas-input" wrap="off" spellcheck="false" autocapitalize="off"
-                    autocomplete="off" aria-describedby="ctl-formulas-error" disabled></textarea>
+        <div class="ctl-editor-stack">
+          <div id="ctl-formulas-raw" class="ctl-editor-pane ctl-editor" data-editor="formulas" inert>
+            <pre class="ctl-code" aria-hidden="true"></pre>
+            <textarea id="ctl-formulas-input" wrap="off" spellcheck="false" autocapitalize="off"
+                      autocomplete="off" aria-labelledby="ctl-formulas-title" aria-describedby="ctl-formulas-error" disabled></textarea>
+          </div>
+          <div id="ctl-formulas-visual" class="ctl-editor-pane ctl-visual-editor ctl-visual-formulas" data-ctl="visual-formulas" inert>
+            <ol class="ctl-formula-fields" data-ctl="formula-fields"></ol>
+            <button type="button" class="ctl-button ctl-add-formula" data-ctl="add-formula"><span class="ctl-icon-plus" aria-hidden="true"></span> Формула</button>
+          </div>
         </div>
         <div id="ctl-formulas-error" class="ctl-editor-error" data-ctl="formula-error" role="alert" hidden></div>
       </section>
@@ -83,8 +151,8 @@
           <div class="ctl-nodes" data-ctl="nodes" aria-label="Состояния графа" role="group"></div>
           <p class="ctl-graph-message" data-ctl="graph-message">Загружаем пример…</p>
           <div class="ctl-graph-tools" role="group" aria-label="Масштаб графа" data-ctl="graph-tools" hidden>
-            <button type="button" aria-label="Уменьшить" title="Уменьшить" data-graph-action="out">−</button>
-            <button type="button" aria-label="Увеличить" title="Увеличить" data-graph-action="in">+</button>
+            <button type="button" aria-label="Уменьшить" title="Уменьшить" data-graph-action="out"><span class="ctl-icon-minus" aria-hidden="true"></span></button>
+            <button type="button" aria-label="Увеличить" title="Увеличить" data-graph-action="in"><span class="ctl-icon-plus" aria-hidden="true"></span></button>
             <button type="button" aria-label="Вписать граф" title="Вписать граф" data-graph-action="fit">
               <span class="ctl-fit-icon" aria-hidden="true"></span>
             </button>
@@ -124,6 +192,7 @@
       </section>
     </main>
 
+    <div data-ctl="editor-popups"></div>
     <dialog class="ctl-help" data-ctl="syntax">
       <div class="ctl-dialog-head">
         <h2>Синтаксис</h2>
@@ -133,9 +202,9 @@
         <dt>Модель</dt>
         <dd>Разделы в порядке <code>S, S0, R, AP, L</code>. У каждого состояния есть исходящий переход и запись в <code>L</code>. Пустая пометка записывается как <code>{}</code>.</dd>
         <dt>Формулы</dt>
-        <dd>По одной формуле на строку. Связки <code>~</code>, <code>&amp;</code>, <code>|</code>, <code>=&gt;</code>, константы <code>0</code> и <code>1</code>.</dd>
+        <dd>По одной формуле на строку. Связки <code data-formula>~</code>, <code data-formula>&amp;</code>, <code data-formula>|</code>, <code data-formula>=&gt;</code>, константы <code data-formula>0</code> и <code data-formula>1</code>.</dd>
         <dt>Операторы CTL</dt>
-        <dd><code>EX</code>, <code>AX</code>, <code>EF</code>, <code>AF</code>, <code>EG</code>, <code>AG</code>, <code>E(p U q)</code>, <code>A(p U q)</code>.</dd>
+        <dd><code data-formula>EX</code>, <code data-formula>AX</code>, <code data-formula>EF</code>, <code data-formula>AF</code>, <code data-formula>EG</code>, <code data-formula>AG</code>, <code data-formula>E(p U q)</code>, <code data-formula>A(p U q)</code>.</dd>
       </dl>
       <p><code>M ⊨ φ</code> истинно, если <code>φ</code> выполняется во всех состояниях из <code>S0</code>.</p>
     </dialog>

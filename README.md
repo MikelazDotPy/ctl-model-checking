@@ -6,7 +6,10 @@
 
 [Попробовать CTL Model Checker онлайн](https://projects.mzsabalirov.ru/ctl/).
 
-CTL Model Checker можно запустить локально и открыть в браузере. [Инструкция по локальному запуску](web-app/README.md).
+Веб-приложение можно запустить локально двумя способами.
+
+- [Из исходников на Python](web-app/source/README.md).
+- [Из готового Docker-образа](web-app/docker/README.md).
 
 ## Установка
 

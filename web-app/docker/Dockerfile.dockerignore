@@ -1,0 +1,8 @@
+**
+!model_check/
+!model_check/*.py
+!model_check/requirements.txt
+!web-app/
+!web-app/source/
+web-app/source/README.md
+**/__pycache__/

@@ -1,6 +1,7 @@
 """Разбор текстового описания структуры Крипке."""
 
 from pathlib import Path
+from typing import TypedDict
 
 from lark import Lark, Token, Transformer, v_args
 
@@ -23,9 +24,17 @@ _GRAMMAR = r"""
 """
 
 
+class _KripkeFields(TypedDict):
+    states: set[str]
+    initial_states: set[str]
+    transitions: set[tuple[str, str]]
+    atomic_propositions: set[str]
+    labels: dict[str, set[str]]
+
+
 @v_args(inline=True)
 class _ToKripke(Transformer):
-    """Собирает структуру Крипке из разобранных компонентов."""
+    """Собирает поля структуры Крипке из разобранных компонентов."""
 
     def NAME(self, token: Token) -> str:
         return str(token)
@@ -57,22 +66,27 @@ class _ToKripke(Transformer):
         transitions: set[tuple[str, str]],
         atomic_propositions: set[str],
         labels: dict[str, set[str]],
-    ) -> KripkeStructure:
-        return KripkeStructure(
-            states=states,
-            initial_states=initial_states,
-            transitions=transitions,
-            atomic_propositions=atomic_propositions,
-            labels=labels,
-        )
+    ) -> _KripkeFields:
+        return {
+            "states": states,
+            "initial_states": initial_states,
+            "transitions": transitions,
+            "atomic_propositions": atomic_propositions,
+            "labels": labels,
+        }
 
 
 _PARSER = Lark(_GRAMMAR, parser="lalr", transformer=_ToKripke(), maybe_placeholders=False)
 
 
+def parse_kripke_fields(text: str) -> _KripkeFields:
+    """Разбирает поля, в том числе у ещё не завершённой модели."""
+    return _PARSER.parse(text)
+
+
 def parse_kripke(text: str) -> KripkeStructure:
     """Разбирает строку с описанием структуры Крипке."""
-    return _PARSER.parse(text)
+    return KripkeStructure(**parse_kripke_fields(text))
 
 
 def load_kripke(path: str | Path) -> KripkeStructure:
