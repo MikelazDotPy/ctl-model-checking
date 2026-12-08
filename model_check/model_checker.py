@@ -17,22 +17,23 @@ def failing_initial_states(model: KripkeStructure, formula: Formula) -> set[str]
     model.validate()
 
     sat: dict[int, set[str]] = {}
-    pending = [(formula, False)]
-
-    while pending:
-        xi, operands_ready = pending.pop()
+    stack = [formula]
+    
+    while stack:
+        xi = stack[-1]
         xi_id = id(xi)
 
-        if operands_ready:
+        if xi_id in sat:
+            stack.pop()
+            continue
+        
+        if all(id(operand) in sat for operand in xi.children):
             operand_sets = tuple(sat[id(operand)] for operand in xi.children)
             sat[xi_id] = _satisfying_states(model, xi, operand_sets)
+            stack.pop()
             continue
 
-        if xi_id in sat:
-            continue
-
-        pending.append((xi, True))
-        pending.extend((operand, False) for operand in xi.children)
+        stack.extend(xi.children)
 
     return model.initial_states - sat[id(formula)]
 
