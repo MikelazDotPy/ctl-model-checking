@@ -2,7 +2,7 @@
 !model_check/
 !model_check/*.py
 !model_check/requirements.txt
-!web-app/
-!web-app/source/
-web-app/source/README.md
+!web-app-new/
+!web-app-new/source/
+web-app-new/source/README.md
 **/__pycache__/
